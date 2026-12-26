@@ -71,6 +71,8 @@ typedef NS_ENUM(NSInteger, JBErrorCode) {
     NSString *kernelPath = [[DOEnvironmentManager sharedManager] accessibleKernelPath];
     if (!kernelPath) return [NSError errorWithDomain:JBErrorDomain code:JBErrorCodeFailedToFindKernel userInfo:@{NSLocalizedDescriptionKey:@"Failed to find kernelcache. Ensure your device is properly connected to the internet. If it still does not work, try installing Dopamine via TrollStore instead."}];
     NSLog(@"Kernel at %@", kernelPath);
+    // Let exploits that resolve KASLR themselves (for example Terminus) reuse the exact kernelcache that XPF used.
+    setenv("DOPAMINE_KERNELCACHE_PATH", kernelPath.fileSystemRepresentation, 1);
 
     NSString *sptmPath = [[DOEnvironmentManager sharedManager] accessibleSPTMPath];
     if (sptmPath) {
